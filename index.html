@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section id="authPage" class="auth-page">
+        <div class="auth-card">
+            <h1>Smart Expense Tracker</h1>
+            <p class="subtitle">Manage your daily expenses</p>
+
+            <div class="auth-tabs">
+                <button type="button" id="showLogin" class="auth-tab active">Login</button>
+                <button type="button" id="showSignup" class="auth-tab">Create Account</button>
+            </div>
+
+            <form id="loginForm">
+                <label>Email</label>
+                <input type="email" id="loginEmail" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+
+                <button type="submit">Login</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+
+            <form id="signupForm" hidden>
+                <label>Name</label>
+                <input type="text" id="signupName" required>
+
+                <label>Email</label>
+                <input type="email" id="signupEmail" required>
+
+                <label>Password</label>
+                <input type="password" id="signupPassword" minlength="6" required>
+
+                <button type="submit">Create Account</button>
+                <p id="signupMessage" class="message"></p>
+            </form>
+        </div>
+    </section>
+
+    <main id="appPage" class="container" hidden>
+
+        <header class="header">
+            <div>
+                <h1>Smart Expense Tracker</h1>
+                <p>Manage your income and expenses</p>
+            </div>
+
+            <div class="user-bar">
+                <span id="welcomeUser"></span>
+                <button type="button" id="logoutButton" class="logout-button">Logout</button>
+            </div>
+        </header>
+
+        <section class="summary">
+            <div class="card">
+                <h3>Total Balance</h3>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Income</h3>
+                <h2 id="income">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Expense</h3>
+                <h2 id="expense">₹0.00</h2>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add Transaction</h2>
+
+            <form id="transactionForm">
+                <label>Description</label>
+                <input type="text" id="description" placeholder="Enter description" required>
+
+                <label>Amount</label>
+                <input type="number" id="amount" min="0.01" max="1000000000" step="0.01" required>
+
+                <label>Transaction Type</label>
+                <select id="type">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label>Category</label>
+                <select id="category">
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Bills</option>
+                    <option>Education</option>
+                    <option>Health</option>
+                    <option>Salary</option>
+                    <option>Business</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit">Add Transaction</button>
+            </form>
+        </section>
+
+        <section class="budget-section">
+            <h2>Monthly Budget</h2>
+
+            <div class="budget-input">
+                <input type="number" id="monthlyBudget" min="1" placeholder="Enter monthly budget">
+                <button type="button" id="saveBudget">Save Budget</button>
+            </div>
+
+            <div class="budget-overview">
+                <div>
+                    <p>Total Budget</p>
+                    <h3 id="budgetTotal">₹0.00</h3>
+                </div>
+
+                <div>
+                    <p>Spent This Month</p>
+                    <h3 id="budgetSpent">₹0.00</h3>
+                </div>
+
+                <div>
+                    <p>Remaining</p>
+                    <h3 id="budgetRemaining">₹0.00</h3>
+                </div>
+            </div>
+
+            <div class="progress-info">
+                <span>Budget Used</span>
+                <span id="budgetPercentage">0%</span>
+            </div>
+
+            <div class="progress-container">
+                <div id="budgetProgress"></div>
+            </div>
+
+            <p id="budgetMessage"></p>
+        </section>
+
+        <section class="analytics-section">
+            <h2>Analytics</h2>
+
+            <div class="analytics-cards">
+                <div class="card">
+                    <h3>Total Transactions</h3>
+                    <h2 id="transactionCount">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Highest Expense Category</h3>
+                    <h2 id="highestCategory">None</h2>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Income vs Expense</h3>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Category-wise Expenses</h3>
+                <p id="categoryEmpty">No expense data available yet.</p>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </section>
+
+        <section class="history">
+            <h2>Transaction History</h2>
+
+            <input type="search" id="searchInput" placeholder="Search transaction">
+
+            <div class="filter-row">
+                <select id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="filterCategory">
+                    <option value="all">All Categories</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Bills</option>
+                    <option>Education</option>
+                    <option>Health</option>
+                    <option>Salary</option>
+                    <option>Business</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <ul id="transactionList"></ul>
+        </section>
+
+        <footer>Smart Expense Tracker Project</footer>
+    </main>
+
+    <script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
